@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Rag Leaderboard</h1>
+    
+    <!-- Tab buttons -->
+    <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'RougeMetrics')">Rouge Metrics</button>
+        <button class="tablinks" onclick="openTab(event, 'SQuADMetrics')">SQuAD Metrics</button>
+        <button class="tablinks" onclick="openTab(event, 'BertScore')">BertScore Metrics</button>
+        <button class="tablinks" onclick="openTab(event, 'Bleu')">BLEU Metrics</button>
+        <button class="tablinks" onclick="openTab(event, 'Retrieval')">Retrieval Metrics</button>
+    </div>
+
+    <!-- Rouge Metrics Tab -->
+    <div id="RougeMetrics" class="tabcontent" style="display: block;">
+        <label for="rougeSortDropdown">Sort by:</label>
+        <select id="rougeSortDropdown">
+            <option value="rouge1">Rouge1</option>
+            <option value="rouge2">Rouge2</option>
+            <option value="rougeL">RougeL</option>
+            <option value="rougeLsum">RougeLsum</option>
+        </select>
+        <table id="rougeLeaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Experiment</th>
+                    <th>Rouge1</th>
+                    <th>Rouge2</th>
+                    <th>RougeL</th>
+                    <th>RougeLsum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rouge data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SQuAD Metrics Tab -->
+    <div id="SQuADMetrics" class="tabcontent">
+        <label for="squadSortDropdown">Sort by:</label>
+        <select id="squadSortDropdown">
+            <option value="exact">Exact</option>
+            <option value="f1">F1</option>
+            <option value="total">Total</option>
+            <option value="HasAns_exact">HasAns Exact</option>
+            <option value="HasAns_f1">HasAns F1</option>
+            <option value="HasAns_total">HasAns Total</option>
+            <option value="best_exact">Best Exact</option>
+            <option value="best_exact_thresh">Best Exact Threshold</option>
+            <option value="best_f1">Best F1</option>
+            <option value="best_f1_thresh">Best F1 Threshold</option>
+        </select>
+        <table id="squadLeaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Experiment</th>
+                    <th>Exact</th>
+                    <th>F1</th>
+                    <th>Total</th>
+                    <th>HasAns Exact</th>
+                    <th>HasAns F1</th>
+                    <th>HasAns Total</th>
+                    <th>Best Exact</th>
+                    <th>Best Exact Threshold</th>
+                    <th>Best F1</th>
+                    <th>Best F1 Threshold</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- SQuAD data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BertScore Metrics Tab -->
+    <div id="BertScore" class="tabcontent">
+        <label for="bertScoreSortDropdown">Sort by:</label>
+        <select id="bertScoreSortDropdown">
+            <option value="bert_score_precision">Precision</option>
+            <option value="bert_score_recall">Recall</option>
+            <option value="bert_score_f1">F1</option>
+        </select>
+        <table id="bertScoreLeaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Experiment</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- BertScore data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BLEU Metrics Tab -->
+    <div id="Bleu" class="tabcontent">
+        <label for="bleuSortDropdown">Sort by:</label>
+        <select id="bleuSortDropdown">
+            <option value="bleu">BLEU</option>
+        </select>
+        <table id="bleuLeaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Experiment</th>
+                    <th>BLEU</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- BLEU data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Retrieval Metrics Tab -->
+    <div id="Retrieval" class="tabcontent">
+        <label for="retrievalSortDropdown">Sort by:</label>
+        <select id="retrievalSortDropdown">
+            <option value="recall">Recall</option>
+            <option value="precision">Precision</option>
+            <option value="f1">F1</option>
+        </select>
+        <table id="retrievalLeaderboard">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Experiment</th>
+                    <th>Recall</th>
+                    <th>Precision</th>
+                    <th>F1</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Retrieval data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
